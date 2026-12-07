@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Saarthi — Government Scheme Navigator</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>Saarthi <span class="sub">சாரதி · Scheme Navigator</span></h1>
+  <p class="tagline">A rules engine checks eligibility and shows its work — not an LLM guessing.</p>
+  <p class="disclaimer">⚠ Demo only. Scheme criteria here are simplified, representative examples, not fetched from any live government source, and may be out of date. Never rely on this for a real eligibility decision — verify with the official scheme portal or a government office.</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="check">Check eligibility</button>
+  <button class="tab-btn" data-tab="coverage">Coverage stats</button>
+  <button class="tab-btn" data-tab="how">How it works</button>
+</nav>
+
+<main>
+  <section id="tab-check" class="tab-panel active">
+    <div class="grid2">
+      <div class="card">
+        <h2>Your details</h2>
+        <form id="profileForm" class="form">
+          <label>Age <input type="number" name="age" value="45" /></label>
+          <label>Gender <select name="gender"><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></label>
+          <label>Annual income (₹) <input type="number" name="annual_income" value="150000" /></label>
+          <label>Occupation <select name="occupation">
+            <option value="farmer">Farmer</option><option value="laborer">Laborer</option>
+            <option value="salaried">Salaried</option><option value="self_employed">Self-employed</option>
+            <option value="unemployed">Unemployed</option><option value="student">Student</option>
+            <option value="other" selected>Other</option></select></label>
+          <label>Land holding (acres) <input type="number" step="0.1" name="land_holding_acres" value="0" /></label>
+          <label>House type <select name="house_type"><option value="pucca">Pucca</option><option value="kutcha">Kutcha</option><option value="landless">Landless</option></select></label>
+          <label>Caste category <select name="caste_category"><option value="general">General</option><option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option></select></label>
+          <label><input type="checkbox" name="is_bpl" /> Has BPL card</label>
+          <label><input type="checkbox" name="is_widow" /> Widow</label>
+          <label><input type="checkbox" name="has_disability" /> Has disability</label>
+          <label><input type="checkbox" name="is_student" /> Is a student</label>
+          <label>School type <select name="school_type"><option value="none">N/A</option><option value="govt">Govt</option><option value="aided">Aided</option><option value="private">Private</option></select></label>
+          <label>Education level <select name="class_level">
+            <option value="none">N/A</option><option value="school">School</option><option value="12th_pass">12th pass</option>
+            <option value="undergraduate_first_year">UG 1st year</option><option value="undergraduate">Undergraduate</option><option value="postgraduate">Postgraduate</option></select></label>
+          <label><input type="checkbox" name="is_income_tax_payee" /> Income-tax payer</label>
+          <label><input type="checkbox" name="is_government_employee" /> Government employee</label>
+          <label><input type="checkbox" name="applying_for_marriage_assistance" /> Applying for marriage assistance</label>
+          <button type="submit">Check eligibility</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Result</h2>
+        <p id="adviceEn" class="advice"></p>
+        <p id="adviceTa" class="advice ta"></p>
+        <div id="resultsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-coverage" class="tab-panel">
+    <h2>Monte Carlo coverage sweep</h2>
+    <p class="hint">2,000 synthetic citizen profiles, sampled from plausible (not uniform-random) distributions — a real measured statistic, not an assumed one.</p>
+    <div id="sweepOut">Loading…</div>
+  </section>
+
+  <section id="tab-how" class="tab-panel">
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Every scheme's rule is data</strong> (a JSON-logic tree of <code>all</code> / <code>any</code> / <code>not</code> / leaf conditions), not scattered if/else — see <code>saarthi/schemes.py</code>.</li>
+      <li><strong>The trace is real.</strong> Each leaf condition records the citizen's actual value next to the required one; the "why" shown is derived structurally from that trace, not generated text.</li>
+      <li><strong>The counterfactual ("why not eligible") is computed, not guessed.</strong> For an <code>all</code> group, every failing branch is listed (all must be fixed). For an <code>any</code> group, only the single closest-to-passing branch is listed (fixing just one would suffice).</li>
+      <li><strong>Phrasing is rule-based bilingual templating</strong>, not a live LLM call — the plan card's "LLM only for phrasing" was implemented this way for the same no-API-key, reproducible-output reasons as the rest of this series.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
